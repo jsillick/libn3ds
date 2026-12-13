@@ -132,4 +132,7 @@
 #define A11_STUB_ENTRY       (AXI_RAM_BASE + AXI_RAM_SIZE - 0x200)
 #define	A11_STUB_SIZE        (0x1A0) // Don't overwrite the vectors.
 #define A11_HEAP_END         (AXI_RAM_BASE + AXI_RAM_SIZE)
+// Only executable if LIBN3DS_EXT_CODE is defined. For code that is loaded at runtime.
+#define A11_EXT_CODE_BASE    (DSP_RAM_BASE)
+#define A11_EXT_CODE_SIZE    (0x20000) // 128 KiB. Must be a multiple of 4 KiB.
 #endif // #ifdef __ARM11__

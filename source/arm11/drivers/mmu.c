@@ -181,6 +181,11 @@ void setupMmu(void)
 		// DSP RAM mapping minus a guard page for the stacks.
 		mmuMapPages(DSP_RAM_BASE, DSP_RAM_BASE, (DSP_RAM_SIZE / 4096) - 1, g_mmuTables->l2DspAxi,
 		            true, PERM_PRIV_RW_USR_NA, 0, true, L1_TO_L2(ATTR_NORM_WRITE_BACK_ALLOC));
+#ifdef LIBN3DS_EXT_CODE
+		// Replace the start of it with executable memory for code that is loaded at runtime.
+		mmuMapPages(A11_EXT_CODE_BASE, A11_EXT_CODE_BASE, A11_EXT_CODE_SIZE / 4096, g_mmuTables->l2DspAxi,
+		            true, PERM_PRIV_RW_USR_NA, 0, false, L1_TO_L2(ATTR_NORM_WRITE_BACK_ALLOC));
+#endif
 
 		// AXI RAM core 0/1 stack mapping.
 		mmuMapPages(A11_C0_STACK_START, A11_C0_STACK_START, 4, g_mmuTables->l2DspAxi,
